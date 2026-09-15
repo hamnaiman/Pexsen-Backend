@@ -1,7 +1,5 @@
 import jwt from "jsonwebtoken";
 
-// Ye middleware har protected route (admin-only) ko check karta hai
-// ke request ke saath valid JWT token diya gaya hai ya nahi.
 function requireAuth(req, res, next) {
   const authHeader = req.headers.authorization || "";
   const token = authHeader.startsWith("Bearer ")
@@ -9,15 +7,15 @@ function requireAuth(req, res, next) {
     : null;
 
   if (!token) {
-    return res.status(401).json({ message: "No token provided. Please login." });
+    return res.status(401).json({ message: "Access denied. No token provided." });
   }
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.admin = decoded; // { id, email }
+    req.admin = decoded;
     next();
   } catch (err) {
-    return res.status(401).json({ message: "Invalid or expired token. Please login again." });
+    return res.status(401).json({ message: "Session expired or invalid token. Please log in again." });
   }
 }
 

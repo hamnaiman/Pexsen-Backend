@@ -10,6 +10,9 @@ import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import projectRoutes from "./routes/projectRoutes.js";
 import chatRoutes from "./routes/chatRoutes.js";
+import proposalRoutes from "./routes/proposalRoutes.js";
+import consultationRoutes from "./routes/consultationRoutes.js";
+import statsRoutes from "./routes/StatsRoutes.js";
 
 // ==========================================
 // ES Module __dirname replacement
@@ -67,6 +70,10 @@ app.use("/api/projects", projectRoutes);
 // AI Chat + RAG
 app.use("/api/chat", chatRoutes);
 
+
+app.use("/api/proposals", proposalRoutes);
+app.use("/api/consultations" , consultationRoutes);
+app.use("/api/stats", statsRoutes);
 // ==========================================
 // Health Check
 // ==========================================
